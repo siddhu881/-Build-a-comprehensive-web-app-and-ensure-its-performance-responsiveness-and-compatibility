@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        
+        :root {
+            --primary-color: #0a0a23;
+            --secondary-color: #f5f6f7;
+            --font-color: #333;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--font-color);
+            line-height: 1.6;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden; 
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eee; 
+        }
+
+        .project-card-content {
+            padding: 20px;
+        }
+
+        .project-card-content h3 {
+            margin-top: 0;
+        }
+
+        .project-card-content a {
+            margin-right: 10px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* Tablet & Desktop */
+        @media (min-width: 600px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+        }
+
+        @media (min-width: 900px) {
+            .project-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Advanced Portfolio</h1>
+    </header>
+
+    <main>
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div id="project-container" class="project-grid">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Your Name</p>
+    </footer>
+
+    <script>
+       
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            
+            const myProjects = [
+              {
+                "title": "Smart Traffic Management System",
+                "description": "An AI-based system to optimize signal timings and reduce congestion using real-time IoT data.",
+                "imageUrl": "https://via.placeholder.com/600x400?text=Smart+Traffic+Project",
+                "liveLink": "#",
+                "githubLink": "#"
+              },
+              {
+                "title": "Advanced Portfolio Website",
+                "description": "This very portfolio. A dynamic site built with vanilla HTML, CSS, and JS to load projects.",
+                "imageUrl": "https://via.placeholder.com/600x400?text=Portfolio+Project",
+                "liveLink": "#",
+                "githubLink": "#"
+              },
+              {
+                "title": "E-commerce Store Front",
+                "description": "A responsive online store built with HTML, CSS, and vanilla JavaScript for cart functionality.",
+                "imageUrl": "https://via.placeholder.com/600x400?text=E-commerce+Project",
+                "liveLink": "#",
+                "githubLink": "#"
+              }
+            ];
+
+            
+            const projectContainer = document.getElementById('project-container');
+
+            
+            function displayProjects(projects) {
+                if (!projectContainer) return; 
+
+                projectContainer.innerHTML = '';
+
+                projects.forEach(project => {
+                    
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+
+                    
+                    card.innerHTML = `
+                        <img src="${project.imageUrl}" alt="${project.title}" loading="lazy">
+                        <div class="project-card-content">
+                            <h3>${project.title}</h3>
+                            <p>${project.description}</p>
+                            <a href="${project.liveLink}" target="_blank">Live Demo</a>
+                            
+                            <a href="${project.githubLink}" target="_blank">GitHub</a>
+
+                        </div>
+                    `;
+                    
+                    
+                    projectContainer.appendChild(card);
+                });
+            }
+
+           
+            displayProjects(myProjects);
+
+        });
+    </script>
+</body>
+</html>
